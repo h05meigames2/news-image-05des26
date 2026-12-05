@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Entry program for news-image-20261205 (make.fun).
+"""Entrypoint for the news-image-20261205 entry.
 
-Writes the pre-drawn front page entry.png (drawn by draw_frontpage.py in
-this repository) to the grader's output directory. Standard library only,
-no network, deterministic: the same bytes are written on every run.
+The finished front page already exists in this repository as entry.png
+(it was drawn ahead of time by draw_frontpage.py). All this program does
+is place those exact bytes where the grader looks for them, using only
+the Python standard library and no network. The output file keeps the
+name entry.png. Every run writes identical bytes, so the two grading
+runs agree.
 """
+
 import os
 import shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-os.makedirs(OUT, exist_ok=True)
-shutil.copyfile(os.path.join(HERE, "entry.png"),
-                os.path.join(OUT, "entry.png"))
+DEST = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+os.makedirs(DEST, exist_ok=True)
+shutil.copyfile(os.path.join(HERE, "entry.png"), os.path.join(DEST, "entry.png"))
