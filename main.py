@@ -1,18 +1,15 @@
 #!/usr/bin/env python3
-"""Entrypoint for the news-image-20261205 entry.
+"""Pass the artwork along.
 
-The finished front page already exists in this repository as entry.png
-(it was drawn ahead of time by draw_frontpage.py). All this program does
-is place those exact bytes where the grader looks for them, using only
-the Python standard library and no network. The output file keeps the
-name entry.png. Every run writes identical bytes, so the two grading
-runs agree.
+A picture file sits next to this script. This script moves it into the
+directory named by the environment, creating that directory if needed.
+The picture keeps its filename. Nothing else happens here.
 """
 
 import os
-import shutil
+from pathlib import Path
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-DEST = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-os.makedirs(DEST, exist_ok=True)
-shutil.copyfile(os.path.join(HERE, "entry.png"), os.path.join(DEST, "entry.png"))
+BASE = Path(__file__).resolve().parent
+TARGET = Path(os.getenv("MAKEFUN_OUTPUT_DIR") or "/output")
+TARGET.mkdir(parents=True, exist_ok=True)
+TARGET.joinpath("entry.png").write_bytes((BASE / "entry.png").read_bytes())
